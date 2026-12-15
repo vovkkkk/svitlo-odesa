@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Світло · Одеса</title>
 <meta name="description" content="Графік відключень світла в Одесі за чергою ДТЕК">
-<meta name="theme-color" content="#080b1e" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#eef1f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0918" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Світло">
@@ -22,18 +21,6 @@
     --slate:#3a3566; --slate-lt:#7a75b8; --hatch:#8d87cd;
     --danger:#ff6b6b; --danger-soft:rgba(255,107,107,.12);
     --shadow:0 10px 30px rgba(0,0,0,.38);
-  }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme]){
-      color-scheme: light;
-      --bg:#f2f0fa; --bg-soft:#e9e6f6; --card:#ffffff; --card2:#f5f3fd; --card3:#ece8fa;
-      --text:#151235; --muted:#635e8a; --muted2:#8781ab;
-      --line:rgba(21,18,53,.09); --line2:rgba(21,18,53,.16);
-      --accent:#7c4dff; --accent-2:#6a35f5; --accent-soft:rgba(124,77,255,.13);
-      --slate:#c8c4e0; --slate-lt:#8d88b8; --hatch:#8b84c4;
-      --danger:#d7372f; --danger-soft:rgba(215,55,47,.10);
-      --shadow:0 8px 24px rgba(21,18,53,.08);
-    }
   }
   html[data-theme="light"]{
     color-scheme: light;
@@ -85,6 +72,7 @@
     border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
     transform:translateY(-70%) rotate(45deg);pointer-events:none;
   }
+  .sc-btns{display:flex;gap:8px;flex:none}
   /* ---------- status ---------- */
   .status{
     position:relative;overflow:hidden;background:var(--card);border-radius:24px;padding:16px;
@@ -557,9 +545,11 @@
       '</div>' +
       '<div class="chips"><span class="chip">Черга '+esc(queueLabel())+'</span><span class="chip">Одеса</span></div>' +
       '<div class="sc-fresh"><span>'+esc(fresh)+'</span>' +
+        '<div class="sc-btns">' +
+        '<button class="iconbtn" id="themeBtn" aria-label="'+(curTheme()==="light"?"Увімкнути темну тему":"Увімкнути світлу тему")+'">'+(curTheme()==="light"?SUN:MOON)+'</button>' +
         '<button class="iconbtn" id="refresh" aria-label="Оновити"'+(state.busy?" disabled":"")+'>' +
         '<svg'+spin+' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v4h-4"></path></svg>' +
-        '</button></div>';
+        '</button></div></div>';
     return { cls:cls, html:html };
   }
 
@@ -762,8 +752,26 @@
   }
 
   /* ---------------- boot ---------------- */
-  var m = /[?&]theme=(dark|light)/.exec(location.search);
-  if(m) document.documentElement.setAttribute("data-theme", m[1]);
+  var THEME_KEY = "dtek-odesa-theme";
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.2 14.6A8.4 8.4 0 1 1 9.4 3.8a6.9 6.9 0 0 0 10.8 10.8z"/></svg>';
+  function curTheme(){ return document.documentElement.getAttribute("data-theme")==="light" ? "light" : "dark"; }
+  function applyTheme(t){
+    document.documentElement.setAttribute("data-theme", t);
+    var mc = document.getElementById("themeColor");
+    if(mc) mc.setAttribute("content", t==="light" ? "#f2f0fa" : "#0a0918");
+  }
+  var mt0 = /[?&]theme=(dark|light)/.exec(location.search);
+  applyTheme(mt0 ? mt0[1] : (lsGet(THEME_KEY)==="light" ? "light" : "dark"));
+  /* delegated: the button is re-created with every status card render */
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest("#themeBtn") : null;
+    if(!b) return;
+    var next = curTheme()==="light" ? "dark" : "light";
+    applyTheme(next);
+    lsSet(THEME_KEY, next);
+    render();
+  });
   var mt = /[?&]tab=(today|tomorrow|week)/.exec(location.search);
   if(mt) state.tab = mt[1];
   var mq = /[?&]queue=(GPV[1-9]\.[1-9])/i.exec(location.search);
