@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Світло · Одеса</title>
+<meta name="description" content="Графік відключень світла в Одесі за чергою ДТЕК">
+<meta name="theme-color" content="#080b1e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef1f9" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Світло">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#080b1e; --bg-soft:#0c1030; --card:#151a3c; --card2:#1b2150; --card3:#222a63;
+    --text:#f3f5ff; --muted:#98a1cf; --muted2:#7b84b4;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --yellow:#ffc93c; --yellow-soft:rgba(255,201,60,.14);
+    --slate:#3c4576; --slate-lt:#8d97cc; --hatch:#aab5ea;
+    --danger:#ff6b6b; --danger-soft:rgba(255,107,107,.12);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme]){
+      color-scheme: light;
+      --bg:#eef1f9; --bg-soft:#e6eaf6; --card:#ffffff; --card2:#f4f6fd; --card3:#e9edf9;
+      --text:#111634; --muted:#666e94; --muted2:#8b93b5;
+      --line:rgba(17,22,52,.09); --line2:rgba(17,22,52,.16);
+      --yellow:#f2ae00; --yellow-soft:rgba(242,174,0,.16);
+      --slate:#b8c2e2; --slate-lt:#8d97cc; --hatch:#7c88c0;
+      --danger:#d7372f; --danger-soft:rgba(215,55,47,.10);
+      --shadow:0 8px 24px rgba(17,22,52,.08);
+    }
+  }
+  html[data-theme="light"]{
+    color-scheme: light;
+    --bg:#eef1f9; --bg-soft:#e6eaf6; --card:#ffffff; --card2:#f4f6fd; --card3:#e9edf9;
+      --text:#111634; --muted:#666e94; --muted2:#8b93b5;
+      --line:rgba(17,22,52,.09); --line2:rgba(17,22,52,.16);
+      --yellow:#f2ae00; --yellow-soft:rgba(242,174,0,.16);
+      --slate:#b8c2e2; --slate-lt:#8d97cc; --hatch:#7c88c0;
+      --danger:#d7372f; --danger-soft:rgba(215,55,47,.10);
+      --shadow:0 8px 24px rgba(17,22,52,.08);
+  }
+  html[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#080b1e; --bg-soft:#0c1030; --card:#151a3c; --card2:#1b2150; --card3:#222a63;
+    --text:#f3f5ff; --muted:#98a1cf; --muted2:#7b84b4;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --yellow:#ffc93c; --yellow-soft:rgba(255,201,60,.14);
+    --slate:#3c4576; --slate-lt:#8d97cc; --hatch:#aab5ea;
+    --danger:#ff6b6b; --danger-soft:rgba(255,107,107,.12);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 26px);
+  }
+  .app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  /* ---------- header ---------- */
+  .top{display:flex;align-items:center;gap:11px;padding:2px 2px 0}
+  .logo{
+    width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(160deg,#ffd76a,#f5b301);box-shadow:0 6px 18px rgba(245,179,1,.28);
+  }
+  .logo svg{width:22px;height:22px;display:block}
+  .titles{flex:1;min-width:0}
+  .titles h1{margin:0;font-size:20px;line-height:1.15;font-weight:750;letter-spacing:-.02em}
+  .titles p{margin:1px 0 0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .queue{position:relative;flex:none}
+  .queue select{
+    appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:650;
+    color:var(--text);background:var(--card2);border:1px solid var(--line2);border-radius:999px;
+    padding:10px 30px 10px 14px;
+  }
+  .queue::after{
+    content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;
+    border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+    transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  }
+  /* ---------- status ---------- */
+  .status{
+    position:relative;overflow:hidden;background:var(--card);border-radius:24px;padding:16px;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .status::before{
+    content:"";position:absolute;left:-40px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,var(--yellow-soft),transparent 68%);pointer-events:none;
+  }
+  .status.off::before{background:radial-gradient(circle,rgba(60,69,118,.55),transparent 68%)}
+  .sc-top{position:relative;display:flex;align-items:center;gap:14px}
+  .sc-icon{
+    width:62px;height:62px;border-radius:20px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(160deg,#ffd76a,#f0ac00);box-shadow:0 8px 22px rgba(240,172,0,.35);
+  }
+  .status.off .sc-icon{background:linear-gradient(160deg,#4a5388,#2b3263);box-shadow:0 8px 22px rgba(43,50,99,.5)}
+  .status.maybe .sc-icon{background:linear-gradient(160deg,#8e7bd6,#5b4bb0);box-shadow:0 8px 22px rgba(91,75,176,.4)}
+  .status.none .sc-icon{background:linear-gradient(160deg,#4a5388,#2b3263);box-shadow:none}
+  .sc-icon svg{width:30px;height:30px;display:block}
+  .sc-text{min-width:0}
+  .sc-text h2{margin:0;font-size:26px;line-height:1.12;font-weight:780;letter-spacing:-.025em}
+  .sc-text p{margin:3px 0 0;font-size:14px;line-height:1.3;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chip{
+    font-size:12.5px;font-weight:600;color:var(--text);background:var(--card3);
+    border-radius:999px;padding:6px 12px;white-space:nowrap;
+  }
+  .sc-fresh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+  .sc-fresh span{font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .iconbtn{
+    flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card2);
+    color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;
+  }
+  .iconbtn:active{opacity:.6}
+  .iconbtn svg{width:16px;height:16px;display:block}
+  .iconbtn[disabled]{opacity:.45}
+  .spin{animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  /* ---------- banner / alert ---------- */
+  .banner{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--yellow);border-radius:18px;padding:12px 15px}
+  .banner summary{display:block;list-style:none;cursor:pointer}
+  .banner summary::-webkit-details-marker{display:none}
+  .banner .bl{font-size:10.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+  .banner .btext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:13px;line-height:1.45;color:var(--text);opacity:.92}
+  .banner[open] .btext{display:none}
+  .banner .bmore{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--muted)}
+  .banner[open] .bmore{display:none}
+  .banner p{margin:7px 0 0;font-size:13px;line-height:1.45;color:var(--text);opacity:.92;white-space:pre-line}
+  .alert{background:var(--danger-soft);border:1px solid rgba(255,107,107,.28);border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.45}
+  .alert b{color:var(--danger)}
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:4px;background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:4px}
+  .tabs button{
+    flex:1;font:inherit;font-size:14px;font-weight:650;color:var(--muted);background:transparent;
+    border:0;border-radius:12px;padding:10px 6px;cursor:pointer;
+  }
+  .tabs button.on{background:var(--card3);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  /* ---------- day card ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .day-head h3{margin:0;font-size:17px;font-weight:730;letter-spacing:-.01em}
+  .day-head .date{font-size:12.5px;color:var(--muted);text-align:right}
+  .badge{display:inline-block;margin-left:7px;padding:2px 8px;border-radius:999px;background:var(--yellow-soft);color:var(--yellow);font-size:10.5px;font-weight:700;vertical-align:2px;white-space:nowrap;letter-spacing:.02em}
+  /* dial */
+  .dial{position:relative;width:min(100%,320px);margin:6px auto 2px;aspect-ratio:1/1}
+  .dial svg{width:100%;height:100%;display:block;overflow:visible}
+  .ring path{stroke-linecap:butt}
+  .r-on{stroke:var(--yellow);filter:drop-shadow(0 0 9px rgba(255,201,60,.30))}
+  .r-off{stroke:var(--slate)}
+  .r-maybe{stroke:url(#hatch)}
+  .h-lab{fill:var(--muted2);font-size:12px;font-weight:600}
+  .h-lab.zero{fill:var(--text);font-weight:750}
+  .tick{stroke:var(--line2);stroke-width:1.4}
+  .tick.major{stroke:var(--muted2);stroke-width:1.8}
+  .now-line{stroke:var(--text);stroke-width:1.6;opacity:.55}
+  .now-dot{fill:var(--text);stroke:var(--bg);stroke-width:2}
+  .now-pill{fill:var(--yellow)}
+  .now-pill-t{fill:#1a1400;font-size:11px;font-weight:750}
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+  .center b{font-size:clamp(26px,8.2vw,32px);font-weight:780;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+  .center span{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.25;max-width:150px}
+  /* bar */
+  .bar{margin:8px 0 0}
+  .bar svg{width:100%;height:auto;display:block;overflow:visible}
+  .b-on{fill:var(--yellow)}
+  .b-off{fill:var(--slate)}
+  .b-maybe{fill:url(#hatch2)}
+  .b-tick{stroke:var(--line2);stroke-width:1}
+  .b-num{fill:var(--muted2);font-size:8.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .b-num.major{fill:var(--muted)}
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .legend .l-on{background:var(--yellow)}
+  .legend .l-off{background:var(--slate)}
+  .legend .l-maybe{background:repeating-linear-gradient(45deg,var(--hatch) 0 2px,var(--slate) 2px 5px)}
+  /* intervals */
+  .wins{display:flex;flex-direction:column;gap:9px}
+  .iv{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .iv.maybe{border-style:dashed;border-color:var(--line2)}
+  .iv .l b{display:block;font-size:17px;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .iv .l span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+  .iv .r{font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .empty{display:flex;align-items:center;gap:10px;background:var(--yellow-soft);border-radius:18px;padding:15px 16px;font-size:14.5px;font-weight:600}
+  .empty i{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none}
+  .note{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  /* week */
+  .wk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .wk:last-child{border-bottom:0}
+  .wk-d{width:42px;flex:none}
+  .wk-d b{display:block;font-size:13px;font-weight:700}
+  .wk-d span{display:block;font-size:11.5px;color:var(--muted)}
+  .wk-mid{flex:1;min-width:0}
+  .wk-mid svg{width:100%;height:auto;display:block}
+  .wk-mid p{margin:5px 0 0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .wk-r{flex:none;font-size:12.5px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+  .wk.today .wk-d b{color:var(--yellow)}
+  /* foot */
+  details.src{margin:0 2px}
+  details.src summary{font-size:12.5px;color:var(--muted);cursor:pointer;list-style:none}
+  details.src summary::-webkit-details-marker{display:none}
+  details.src summary::after{content:" ›"}
+  details.src[open] summary::after{content:""}
+  details.src p{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+  details.src code{font-size:11px;background:var(--card3);padding:1px 5px;border-radius:5px;word-break:break-all}
+  .foot{margin:0 4px;font-size:11px;line-height:1.5;color:var(--muted2);text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M13.2 2 5 13.4h5.1L10 22l8.4-11.6h-5.3L13.2 2z" fill="#12142e"/></svg>
+    </div>
+    <div class="titles">
+      <h1>Світло</h1>
+      <p id="sub">Одеса · ДТЕК</p>
+    </div>
+    <div class="queue">
+      <select id="q" aria-label="Черга"></select>
+    </div>
+  </header>
+
+  <section class="status" id="status"></section>
+  <div id="banner"></div>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button type="button" data-tab="today" class="on" role="tab">Сьогодні</button>
+    <button type="button" data-tab="tomorrow" role="tab">Завтра</button>
+    <button type="button" data-tab="week" role="tab">Тиждень</button>
+  </nav>
+
+  <main id="panel" style="display:flex;flex-direction:column;gap:12px"></main>
+
+  <details class="src">
+    <summary>Звідки дані</summary>
+    <p>Дані ДТЕК Одеські електромережі з відкритого дзеркала <code>outage-data-ua</code> (GitHub). Браузер на телефоні не може звертатися до <code>dtek-oem.com.ua</code> напряму: сайт закритий для сторонніх запитів (Imperva), і сторінка не має доступу до нього. Дзеркало оновлюється приблизно раз на 5 хвилин із того самого сайту ДТЕК.</p>
+    <p>Застосунок оновлюється кожні 5 хвилин, поки відкритий. Якщо оновити не вдалося, він показує останній відомий графік і пише, коли це було.</p>
+    <p>Опублікований графік не є вимірюванням: під час екстрених відключень він не діє, і тоді важливе повідомлення ДТЕК уверху.</p>
+  </details>
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MIRROR = "https://raw.githubusercontent.com/Baskerville42/outage-data-ua/main/data/odesa.json";
+  var KYIV = "Europe/Kyiv";
+  var CACHE_KEY = "dtek-odesa-v2";
+  var QUEUE_KEY = "dtek-odesa-queue";
+  var TAB_KEY = "dtek-odesa-tab";
+  var DEFAULT_QUEUE = "GPV4.1";
+  var POLL_MS = 5 * 60 * 1000;
+
+  var state = { data:null, fetchedAt:null, error:null, errorAt:null, busy:false,
+                queue:DEFAULT_QUEUE, tab:"today" };
+
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  state.queue = lsGet(QUEUE_KEY) || DEFAULT_QUEUE;
+  state.tab = lsGet(TAB_KEY) || "today";
+
+  /* ---------------- time, always Europe/Kyiv ---------------- */
+  var partsFmt = new Intl.DateTimeFormat("en-GB",{timeZone:KYIV,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  var keyFmt = new Intl.DateTimeFormat("en-CA",{timeZone:KYIV,year:"numeric",month:"2-digit",day:"2-digit"});
+
+  function p2(n){ return (n<10?"0":"")+n; }
+  function kyivParts(d){
+    d = d || new Date();
+    var p = {};
+    partsFmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    return { key:p.year+"-"+p.month+"-"+p.day, minutes:(+p.hour)*60+(+p.minute), hhmm:p.hour+":"+p.minute };
+  }
+  function keyOf(tsSec){ return keyFmt.format(new Date(tsSec*1000)); }
+  function hhmmKyiv(input){
+    if(!input) return null;
+    var d = input instanceof Date ? input : new Date(input);
+    if(isNaN(d.getTime())) return null;
+    var p = {};
+    partsFmt.formatToParts(d).forEach(function(x){ p[x.type] = x.value; });
+    return p.hour+":"+p.minute;
+  }
+  function addDaysKey(key,n){
+    var a = key.split("-").map(Number);
+    return new Date(Date.UTC(a[0],a[1]-1,a[2]+n)).toISOString().slice(0,10);
+  }
+  var MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  var WD_LONG = ["неділя","понеділок","вівторок","середа","четвер","п’ятниця","субота"];
+  var WD_SHORT = ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"];
+  var MONTHS_SHORT = ["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"];
+  function dayParts(key){
+    var a = key.split("-").map(Number);
+    var d = new Date(Date.UTC(a[0],a[1]-1,a[2]));
+    return { day:a[2], month:MONTHS[a[1]-1], monthShort:MONTHS_SHORT[a[1]-1], dow:d.getUTCDay(), wdLong:WD_LONG[d.getUTCDay()], wdShort:WD_SHORT[d.getUTCDay()] };
+  }
+  function presetDow(key){ var w = dayParts(key).dow; return w===0?7:w; }
+
+  /* ---------------- schedule math ---------------- */
+  function toMin(s){ var a = s.split(":").map(Number); return a[0]*60+a[1]; }
+  function fmtMin(m){ if(m>=1440) return "24:00"; return p2(Math.floor(m/60))+":"+p2(m%60); }
+  function durText(m){
+    var h = Math.floor(m/60), mm = m%60;
+    if(h && mm) return h+" год "+mm+" хв";
+    if(h) return h+" год";
+    return mm+" хв";
+  }
+  function durShort(m){
+    var h = Math.floor(m/60), mm = m%60;
+    if(!h) return mm+" хв";
+    return mm ? h+","+(mm===30?"5":"")+" год" : h+" год";
+  }
+  function halfHours(m){
+    var halves = Math.round(m/30);
+    if(halves < 2) return (halves*30)+" хв";
+    var h = Math.floor(halves/2);
+    return halves%2 ? h+",5 год" : h+" год";
+  }
+  function halves(st){
+    switch(st){
+      case "no":      return ["no","no"];
+      case "first":   return ["no","yes"];
+      case "second":  return ["yes","no"];
+      case "mfirst":  return ["maybe","yes"];
+      case "msecond": return ["yes","maybe"];
+      case "maybe":   return ["maybe","maybe"];
+      case "yes":     return ["yes","yes"];
+      default:        return ["maybe","maybe"]; /* unknown never reads as "power on" */
+    }
+  }
+  function buildSegments(sched, tz){
+    var segs = [];
+    for(var k=1;k<=24;k++){
+      var zone = tz && tz[String(k)];
+      if(!zone) continue;
+      var sm = toMin(zone[1]), em = toMin(zone[2]), mid = sm+(em-sm)/2;
+      var h = halves(sched[String(k)] === undefined ? "maybe" : sched[String(k)]);
+      var pairs = [[h[0],sm,mid],[h[1],mid,em]];
+      for(var i=0;i<2;i++){
+        var st = pairs[i][0], a = pairs[i][1], b = pairs[i][2];
+        var last = segs[segs.length-1];
+        if(last && last.status===st && last.end===a) last.end = b;
+        else segs.push({ status:st, start:a, end:b });
+      }
+    }
+    return segs;
+  }
+  function scheduleFor(key){
+    var d = state.data;
+    if(!d) return null;
+    var fact = (d.fact && d.fact.data) || {};
+    for(var ts in fact){
+      if(!Object.prototype.hasOwnProperty.call(fact, ts)) continue;
+      if(keyOf(+ts)===key && fact[ts] && fact[ts][state.queue]) return { kind:"fact", sched:fact[ts][state.queue] };
+    }
+    var pd = d.preset && d.preset.data;
+    if(pd && pd[state.queue]){
+      var s = pd[state.queue][String(presetDow(key))];
+      if(s) return { kind:"preset", sched:s };
+    }
+    return null;
+  }
+  function dayInfo(key){
+    var d = state.data;
+    if(!d || !d.preset) return null;
+    var s = scheduleFor(key);
+    if(!s) return null;
+    var segs = buildSegments(s.sched, d.preset.time_zone || {});
+    var off = [], maybe = [], offMin = 0, maybeMin = 0;
+    segs.forEach(function(g){
+      if(g.status==="no"){ off.push(g); offMin += g.end-g.start; }
+      else if(g.status==="maybe"){ maybe.push(g); maybeMin += g.end-g.start; }
+    });
+    return { kind:s.kind, segs:segs, off:off, maybe:maybe, offMin:offMin, maybeMin:maybeMin };
+  }
+
+  /* ---------------- svg builders ---------------- */
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+      return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";
+    });
+  }
+  function polar(cx,cy,r,deg){
+    var a = (deg-90)*Math.PI/180;
+    return [cx+r*Math.cos(a), cy+r*Math.sin(a)];
+  }
+  function arcD(cx,cy,r,a0,a1){
+    if(a1-a0 >= 359.5){
+      var s0 = polar(cx,cy,r,0.05), s1 = polar(cx,cy,r,180.05), s2 = polar(cx,cy,r,359.95);
+      return "M "+s0[0].toFixed(2)+" "+s0[1].toFixed(2)+" A "+r+" "+r+" 0 1 1 "+s1[0].toFixed(2)+" "+s1[1].toFixed(2)+
+             " A "+r+" "+r+" 0 1 1 "+s2[0].toFixed(2)+" "+s2[1].toFixed(2);
+    }
+    var p0 = polar(cx,cy,r,a0), p1 = polar(cx,cy,r,a1);
+    var large = (a1-a0)>180 ? 1 : 0;
+    return "M "+p0[0].toFixed(2)+" "+p0[1].toFixed(2)+" A "+r+" "+r+" 0 "+large+" 1 "+p1[0].toFixed(2)+" "+p1[1].toFixed(2);
+  }
+
+  function dialSVG(segs, nowMin){
+    var S = 320, cx = 160, cy = 160, R = 112, SW = 24;
+    var out = '';
+    out += '<defs>';
+    out += '<pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
+           '<rect width="8" height="8" fill="var(--slate)"></rect>'
+           '<line x1="0" y1="0" x2="0" y2="8" stroke="var(--hatch)" stroke-width="3.4" opacity="1"></line></pattern>';
+    out += '</defs>';
+
+    /* track behind everything */
+    out += '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="var(--card3)" stroke-width="'+SW+'"></circle>';
+
+    /* sectors */
+    out += '<g class="ring">';
+    segs.forEach(function(g){
+      if(g.status==="yes") return;
+      var a0 = g.start/1440*360, a1 = g.end/1440*360;
+      var cls = g.status==="no" ? "r-off" : "r-maybe";
+      out += '<path class="'+cls+'" d="'+arcD(cx,cy,R,a0,a1)+'" stroke-width="'+SW+'" fill="none"></path>';
+    });
+    out += '</g>';
+
+    /* power-on sectors on top, with glow */
+    out += '<g class="ring">';
+    segs.forEach(function(g){
+      if(g.status!=="yes") return;
+      var a0 = g.start/1440*360, a1 = g.end/1440*360;
+      out += '<path class="r-on" d="'+arcD(cx,cy,R,a0,a1)+'" stroke-width="'+SW+'" fill="none"></path>';
+    });
+    out += '</g>';
+
+    /* ticks */
+    for(var k=0;k<24;k++){
+      var deg = k*15, major = (k%6===0);
+      var r1 = R-SW/2-4, r2 = R-SW/2-(major?11:6);
+      var t0 = polar(cx,cy,r1,deg), t1 = polar(cx,cy,r2,deg);
+      out += '<line class="tick'+(major?" major":"")+'" x1="'+t0[0].toFixed(2)+'" y1="'+t0[1].toFixed(2)+'" x2="'+t1[0].toFixed(2)+'" y2="'+t1[1].toFixed(2)+'"></line>';
+    }
+
+    /* hour numbers */
+    for(var h=0;h<24;h++){
+      var pt = polar(cx,cy,R+SW/2+16,h*15);
+      out += '<text class="h-lab'+(h===0?" zero":"")+'" x="'+pt[0].toFixed(2)+'" y="'+pt[1].toFixed(2)+'" text-anchor="middle" dominant-baseline="central">'+h+'</text>';
+    }
+
+    /* now marker */
+    if(nowMin!=null){
+      var degN = nowMin/1440*360;
+      var pRing = polar(cx,cy,R,degN), pIn = polar(cx,cy,R-46,degN);
+      out += '<line class="now-line" x1="'+pIn[0].toFixed(2)+'" y1="'+pIn[1].toFixed(2)+'" x2="'+pRing[0].toFixed(2)+'" y2="'+pRing[1].toFixed(2)+'"></line>';
+      out += '<circle class="now-dot" cx="'+pRing[0].toFixed(2)+'" cy="'+pRing[1].toFixed(2)+'" r="5"></circle>';
+      var pLab = polar(cx,cy,R+SW/2+16,degN);
+      var w = 44, hgt = 21;
+      out += '<g><rect class="now-pill" x="'+(pLab[0]-w/2).toFixed(2)+'" y="'+(pLab[1]-hgt/2).toFixed(2)+'" width="'+w+'" height="'+hgt+'" rx="'+(hgt/2)+'"></rect>' +
+             '<text class="now-pill-t" x="'+pLab[0].toFixed(2)+'" y="'+pLab[1].toFixed(2)+'" text-anchor="middle" dominant-baseline="central">'+fmtMin(nowMin)+'</text></g>';
+    }
+    return '<svg viewBox="0 0 '+S+' '+S+'" role="img" aria-label="Доба за годинником">'+out+'</svg>';
+  }
+
+  function barSVG(segs){
+    var W = 320, H = 42, TY = 2, TH = 15;
+    var out = '<defs><pattern id="hatch2" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">'
+              '<rect width="5" height="5" fill="var(--slate)"></rect>'
+              '<line x1="0" y1="0" x2="0" y2="5" stroke="var(--hatch)" stroke-width="2.2"></line></pattern></defs>';
+    out += '<rect x="0" y="'+TY+'" width="'+W+'" height="'+TH+'" rx="'+(TH/2)+'" fill="var(--card3)"></rect>';
+    out += '<clipPath id="barclip"><rect x="0" y="'+TY+'" width="'+W+'" height="'+TH+'" rx="'+(TH/2)+'"></rect></clipPath><g clip-path="url(#barclip)">';
+    segs.forEach(function(g){
+      var x = g.start/1440*W, w = (g.end-g.start)/1440*W;
+      var cls = g.status==="no" ? "b-off" : g.status==="maybe" ? "b-maybe" : "b-on";
+      out += '<rect class="'+cls+'" x="'+x.toFixed(2)+'" y="'+TY+'" width="'+w.toFixed(2)+'" height="'+TH+'"></rect>';
+    });
+    out += '</g>';
+    for(var k=0;k<=24;k++){
+      var x = k/24*W;
+      out += '<line class="b-tick" x1="'+x.toFixed(2)+'" y1="'+(TY+TH)+'" x2="'+x.toFixed(2)+'" y2="'+(TY+TH+3)+'"></line>';
+    }
+    for(var hh=0;hh<=24;hh+=2){
+      var xh = hh/24*W;
+      var anchor = hh===0 ? "start" : hh===24 ? "end" : "middle";
+      out += '<text class="b-num'+((hh%6===0)?" major":"")+'" x="'+xh.toFixed(2)+'" y="'+(H-1)+'" text-anchor="'+anchor+'">'+hh+'</text>';
+    }
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Смуга доби">'+out+'</svg>';
+  }
+
+  function miniBarSVG(segs){
+    var W = 120, H = 8;
+    var out = '<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="4" fill="var(--card3)"></rect><g>';
+    segs.forEach(function(g){
+      if(g.status==="yes") return;
+      var x = g.start/1440*W, w = (g.end-g.start)/1440*W;
+      out += '<rect x="'+x.toFixed(2)+'" y="0" width="'+w.toFixed(2)+'" height="'+H+'" fill="'+(g.status==="no"?"var(--slate)":"var(--slate-lt)")+'" opacity="'+(g.status==="no"?"1":".55")+'"></rect>';
+    });
+    out += '</g>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+out+'</svg>';
+  }
+
+  /* ---------------- blocks ---------------- */
+  function queueLabel(){
+    var names = state.data && state.data.preset && state.data.preset.sch_names;
+    if(names && names[state.queue]) return names[state.queue].replace("Черга ","");
+    return state.queue.replace("GPV","");
+  }
+
+  function statusBlock(){
+    var now = kyivParts();
+    var today = dayInfo(now.key);
+    var cls = "none", title = "Немає даних", sub = "Графік на сьогодні не опубліковано";
+    if(state.data && !today) sub = "Графік на сьогодні не опубліковано";
+
+    if(today){
+      var cur = null, nextOff = null, nextMaybe = null;
+      today.segs.forEach(function(g){
+        if(now.minutes>=g.start && now.minutes<g.end) cur = g;
+      });
+      today.segs.forEach(function(g){
+        if(g.start<=now.minutes) return;
+        if(!nextOff && g.status==="no") nextOff = g;
+        if(!nextMaybe && g.status==="maybe") nextMaybe = g;
+      });
+      if(cur && cur.status==="no"){
+        cls = "off"; title = "Світла немає";
+        sub = "за графіком " + (cur.end>=1440 ? "до кінця доби" : "до "+fmtMin(cur.end));
+      } else if(cur && cur.status==="maybe"){
+        cls = "maybe"; title = "Можливо, без світла";
+        sub = (cur.end>=1440 ? "до кінця доби" : "до "+fmtMin(cur.end)) + (today.kind==="preset" ? " · тижневий графік" : "");
+      } else if(nextOff){
+        cls = "on"; title = "Світло є";
+        sub = "вимкнуть о "+fmtMin(nextOff.start);
+      } else if(nextMaybe){
+        cls = "on"; title = "Світло є";
+        sub = "можливе відключення о "+fmtMin(nextMaybe.start);
+      } else {
+        cls = "on"; title = "Світло є";
+        sub = "до кінця доби";
+      }
+    }
+
+    var bulb = '<svg viewBox="0 0 24 24" fill="none" stroke="#12142e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"></path></svg>';
+    if(cls!=="on") bulb = bulb.replace(/#12142e/g,"#f3f5ff");
+
+    var d = state.data;
+    var dtekTime = (d && d.fact && d.fact.update) || (d && d.preset && d.preset.updateFact) || "—";
+    var checked = state.fetchedAt ? hhmmKyiv(new Date(state.fetchedAt)) : null;
+    var fresh = d ? ("ДТЕК: графік від " + dtekTime + (checked ? " · перевірено "+checked : "")) : "дані ще не завантажені";
+    if(state.error && checked) fresh = "не оновилось о " + checked + " · останній графік від " + dtekTime;
+
+    var spin = state.busy ? ' class="spin"' : '';
+    var html = '' +
+      '<div class="sc-top">' +
+        '<div class="sc-icon">'+bulb+'</div>' +
+        '<div class="sc-text"><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>' +
+      '</div>' +
+      '<div class="chips"><span class="chip">Черга '+esc(queueLabel())+'</span><span class="chip">Одеса</span></div>' +
+      '<div class="sc-fresh"><span>'+esc(fresh)+'</span>' +
+        '<button class="iconbtn" id="refresh" aria-label="Оновити"'+(state.busy?" disabled":"")+'>' +
+        '<svg'+spin+' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v4h-4"></path></svg>' +
+        '</button></div>';
+    return { cls:cls, html:html };
+  }
+
+  function bannerBlock(){
+    var a = state.data && state.data.attention;
+    var text = a && a.text ? String(a.text).trim() : "";
+    if(!text) return "";
+    var brief = text;
+    var cut = text.indexOf("\n");
+    if(cut < 0) cut = text.indexOf(". ");
+    if(cut > 0 && cut < text.length - 2) brief = text.slice(0, cut+1);
+    return '<details class="banner"><summary><span class="bl">ДТЕК повідомляє</span>' +
+      '<span class="btext">'+esc(brief)+'</span><span class="bmore">детальніше</span></summary>' +
+      '<p>'+esc(text)+'</p></details>';
+  }
+
+  function alertBlock(){
+    if(!state.error) return "";
+    var at = state.errorAt ? hhmmKyiv(new Date(state.errorAt)) : null;
+    if(state.data){
+      return '<div class="alert"><b>Не вдалося оновити'+(at?" о "+esc(at):"")+'.</b> Показую останній відомий графік. Причина: '+esc(state.error)+'.</div>';
+    }
+    return '<div class="alert"><b>Немає даних'+(at?" (спроба о "+esc(at)+")":"")+'.</b> Не вдалося завантажити графік: '+esc(state.error)+'. Перевір інтернет і натисни кнопку оновлення.</div>';
+  }
+
+  function dayCard(key, heading){
+    var info = dayInfo(key);
+    var p = dayParts(key);
+    var head = '<div class="day-head"><h3>'+esc(heading)+
+      (info && info.kind==="preset" ? '<span class="badge">попередньо</span>' : '')+
+      '</h3><span class="date">'+p.wdLong+', '+p.day+' '+p.month+'</span></div>';
+
+    if(!info){
+      return '<section class="card">'+head+'<p class="note" style="font-size:13px">Графік на цю добу не опубліковано.</p></section>';
+    }
+
+    var now = kyivParts();
+    var nowMin = (key===now.key) ? now.minutes : null;
+
+    var totalMin = info.offMin, totalLabel = "без світла";
+    if(!info.offMin && info.maybeMin){ totalMin = info.maybeMin; totalLabel = "можливо без світла"; }
+    var oh = Math.floor(totalMin/60), om = totalMin%60;
+    var centerHTML = '<b>'+(info.offMin?'':'≈ ')+oh+' год</b><span>'+(om?om+' хв · ':'')+totalLabel+'</span>';
+
+    var legend = '<div class="legend">' +
+      '<span><i class="l-on"></i>Світло є</span>' +
+      '<span><i class="l-off"></i>Немає світла</span>' +
+      '<span><i class="l-maybe"></i>Можливо</span></div>';
+
+    var html = '<section class="card">'+head+
+      '<div class="dial">'+dialSVG(info.segs, nowMin)+'<div class="center">'+centerHTML+'</div></div>' +
+      '<div class="bar">'+barSVG(info.segs)+'</div>' +
+      legend +
+      '</section>';
+
+    /* interval cards */
+    if(info.off.length || info.maybe.length){
+      html += '<div class="wins">';
+      info.off.forEach(function(g){
+        html += '<div class="iv"><div class="l"><b>'+fmtMin(g.start)+' – '+fmtMin(g.end)+'</b><span>Немає світла</span></div><div class="r">'+durText(g.end-g.start)+'</div></div>';
+      });
+      info.maybe.forEach(function(g){
+        html += '<div class="iv maybe"><div class="l"><b>'+fmtMin(g.start)+' – '+fmtMin(g.end)+'</b><span>Можливо</span></div><div class="r">'+durText(g.end-g.start)+'</div></div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="empty"><i></i>Відключень за графіком немає</div>';
+    }
+
+    if(info.kind==="preset"){
+      html += '<p class="note">На цю добу ДТЕК графік ще не опублікував. Показано тижневий розклад черги — він орієнтовний, години можуть змінитися.</p>';
+    }
+    return html;
+  }
+
+  function weekPanel(){
+    var now = kyivParts();
+    var rows = "";
+    for(var i=0;i<7;i++){
+      var key = addDaysKey(now.key, i);
+      var info = dayInfo(key);
+      var p = dayParts(key);
+      var winText = "—", total = "—", mini = "";
+      if(info){
+        var bits = info.off.map(function(g){ return fmtMin(g.start)+"–"+fmtMin(g.end); });
+        var mbits = info.maybe.map(function(g){ return fmtMin(g.start)+"–"+fmtMin(g.end)+"?"; });
+        winText = bits.concat(mbits).join(", ") || "без відключень";
+        total = info.offMin ? halfHours(info.offMin) : (info.maybeMin ? "≈ "+halfHours(info.maybeMin) : "0 год");
+        mini = miniBarSVG(info.segs);
+      }
+      rows += '<div class="wk'+(i===0?" today":"")+'">' +
+        '<div class="wk-d"><b>'+p.wdShort+'</b><span>'+p.day+' '+p.month.slice(0,3)+'</span></div>' +
+        '<div class="wk-mid">'+mini+'<p>'+esc(winText)+'</p></div>' +
+        '<div class="wk-r">'+esc(total)+'</div>' +
+        '</div>';
+    }
+    return '<section class="card"><div class="day-head"><h3>Тиждень<span class="badge">орієнтовно</span></h3><span class="date">7 днів</span></div>' +
+      rows +
+      '<p class="note">Тижневий розклад ДТЕК: для кожної черги він повторюється щотижня, поки не опублікують точний графік на добу. Позначка «?» — можливе відключення.</p>' +
+      '</section>';
+  }
+
+  function renderPanel(){
+    var now = kyivParts();
+    var panel = document.getElementById("panel");
+    var html = alertBlock();
+    if(!state.data){
+      if(!state.error){
+        html += '<section class="card"><div class="day-head"><h3>Завантажую…</h3></div>' +
+          '<p class="note" style="font-size:13px">Тягну графік для черги '+esc(queueLabel())+'.</p></section>';
+      }
+      panel.innerHTML = html;
+      return;
+    }
+    if(state.tab==="today") html += dayCard(now.key, "Сьогодні");
+    else if(state.tab==="tomorrow") html += dayCard(addDaysKey(now.key,1), "Завтра");
+    else html += weekPanel();
+    panel.innerHTML = html;
+  }
+
+  function renderTabs(){
+    var btns = document.querySelectorAll("#tabs button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle("on", btns[i].getAttribute("data-tab")===state.tab);
+    }
+  }
+
+  function queueOptions(){
+    var sel = document.getElementById("q");
+    var names = (state.data && state.data.preset && state.data.preset.sch_names) || null;
+    var list = [];
+    if(names){
+      for(var k in names){ if(Object.prototype.hasOwnProperty.call(names,k)) list.push([k,names[k]]); }
+    } else {
+      ["1.1","1.2","2.1","2.2","3.1","3.2","4.1","4.2","5.1","5.2","6.1","6.2"].forEach(function(n){ list.push(["GPV"+n,"Черга "+n]); });
+    }
+    list.sort(function(a,b){ return a[0]<b[0]?-1:a[0]>b[0]?1:0; });
+    var html = "", found = false;
+    list.forEach(function(it){
+      if(it[0]===state.queue) found = true;
+      html += '<option value="'+esc(it[0])+'"'+(it[0]===state.queue?" selected":"")+'>'+esc(it[1])+'</option>';
+    });
+    if(!found) html = '<option value="'+esc(state.queue)+'" selected>'+esc(state.queue)+'</option>'+html;
+    sel.innerHTML = html;
+  }
+
+  function render(){
+    var sb = statusBlock();
+    var st = document.getElementById("status");
+    st.className = "status" + (sb.cls==="off" ? " off" : sb.cls==="maybe" ? " maybe" : sb.cls==="none" ? " none" : "");
+    st.innerHTML = sb.html;
+
+    document.getElementById("banner").innerHTML = bannerBlock();
+    document.getElementById("sub").textContent = "Одеса · ДТЕК · черга " + queueLabel();
+    renderTabs();
+    renderPanel();
+    queueOptions();
+    var btn = document.getElementById("refresh");
+    if(btn) btn.addEventListener("click", function(){ refresh(true); });
+    document.getElementById("foot").textContent = "Дані: дзеркало outage-data-ua · оновлюється кожні 5 хвилин, поки застосунок відкритий";
+  }
+
+  /* ---------------- data ---------------- */
+  function loadCache(){
+    var raw = lsGet(CACHE_KEY);
+    if(!raw) return;
+    try{
+      var c = JSON.parse(raw);
+      if(c && c.data && c.data.preset){ state.data = c.data; state.fetchedAt = c.fetchedAt || null; }
+    }catch(e){}
+  }
+  function saveCache(){
+    try{ lsSet(CACHE_KEY, JSON.stringify({ data:state.data, fetchedAt:state.fetchedAt })); }catch(e){}
+  }
+  function refresh(manual){
+    if(state.busy) return;
+    state.busy = true;
+    if(manual) render();
+    var url = MIRROR + (MIRROR.indexOf("?")<0 ? "?" : "&") + "t=" + Date.now();
+    fetch(url, { cache:"no-store", mode:"cors" })
+      .then(function(r){
+        if(!r.ok) throw new Error("сервер віддав " + r.status);
+        return r.json();
+      })
+      .then(function(j){
+        if(!j || !j.preset || !j.fact) throw new Error("неочікуваний формат даних");
+        state.data = j; state.fetchedAt = Date.now();
+        state.error = null; state.errorAt = null;
+        saveCache();
+      })
+      .catch(function(e){
+        var msg = (e && e.message) ? e.message : "помилка мережі";
+        if(/failed to fetch|networkerror|load failed|network request failed/i.test(msg)){
+          msg = (typeof navigator!=="undefined" && navigator.onLine === false) ? "немає інтернету" : "дзеркало не відповідає";
+        }
+        state.error = msg;
+        state.errorAt = Date.now();
+      })
+      .then(function(){ state.busy = false; render(); });
+  }
+
+  /* ---------------- boot ---------------- */
+  var m = /[?&]theme=(dark|light)/.exec(location.search);
+  if(m) document.documentElement.setAttribute("data-theme", m[1]);
+  var mt = /[?&]tab=(today|tomorrow|week)/.exec(location.search);
+  if(mt) state.tab = mt[1];
+  var mq = /[?&]queue=(GPV[1-9]\.[1-9])/i.exec(location.search);
+  if(mq) state.queue = mq[1].toUpperCase();
+
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-tab]") : null;
+    if(!b) return;
+    state.tab = b.getAttribute("data-tab");
+    lsSet(TAB_KEY, state.tab);
+    renderTabs();
+    renderPanel();
+  });
+  document.getElementById("q").addEventListener("change", function(e){
+    state.queue = e.target.value;
+    lsSet(QUEUE_KEY, state.queue);
+    render();
+  });
+
+  loadCache();
+  render();
+  refresh(false);
+  setInterval(function(){ if(!document.hidden) refresh(false); }, POLL_MS);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && (!state.fetchedAt || Date.now()-state.fetchedAt>60000)) refresh(false);
+  });
+})();
+</script>
+</body>
+</html>
